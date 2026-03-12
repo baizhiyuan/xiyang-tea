@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>溪阳龙井 — 横溪洋的味道</title>
+
+<!-- 微信分享预览信息 -->
+<meta name="description" content="杭州富阳横溪洋 · 龙井43号 · 菜籽饼有机培育 · 喝一口就知道值不值">
+<meta property="og:title" content="溪阳龙井 — 横溪洋的味道">
+<meta property="og:description" content="四面山色入杯中，一缕花香出溪阳。菜籽饼有机培育的龙井43号，2026春茶季现已开放预定。">
+<meta property="og:type" content="website">
+
+<!-- 字体：优先用国内CDN，Google Fonts作备选 -->
+<link rel="preconnect" href="https://fonts.googleapis.cn" crossorigin>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a14;
+    --bark: #3a2d20;
+    --moss: #2c4a1e;
+    --moss-d: #1e3412;
+    --jade: #4a7c59;
+    --gold: #c4972f;
+    --gold-l: #dbb668;
+    --gold-p: #f8f0dc;
+    --cream: #faf6ee;
+    --linen: #f3ede0;
+    --stone: #e0d8c8;
+    --mist: #c8c0ae;
+    --slate: #847e6f;
+    --cloud: #ffffff;
+    --sf: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+    --hw: 'ZCOOL XiaoWei', 'STKaiti', 'KaiTi', 'Songti SC', serif;
+    --ss: 'Noto Serif SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ss);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* ===== GRAIN OVERLAY ===== */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ===== REVEAL ANIMATION ===== */
+  .rv {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rv.vis {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    background: linear-gradient(180deg, #1a2912 0%, #243a18 35%, #2c4a1e 60%, #3a5e2a 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(196,151,47,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(74,124,89,0.12) 0%, transparent 50%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to top, var(--cream), transparent);
+  }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 680px; }
+
+  .hero-stamp {
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 6px 20px;
+    border-radius: 2px;
+    font-size: 11px;
+    letter-spacing: 5px;
+    opacity: 0.6;
+    margin-bottom: 32px;
+    font-weight: 300;
+    animation: fadeDown 1s 0.2s both;
+  }
+
+  .hero-brand {
+    font-family: var(--hw);
+    font-size: clamp(56px, 10vw, 88px);
+    font-weight: 400;
+    letter-spacing: 12px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    animation: fadeDown 1s 0.4s both;
+    text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+  }
+
+  .hero-sub-brand {
+    font-family: var(--sf);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 8px;
+    opacity: 0.5;
+    margin-bottom: 40px;
+    animation: fadeDown 1s 0.6s both;
+  }
+
+  .hero-poem {
+    font-family: var(--sf);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 2.4;
+    opacity: 0.85;
+    animation: fadeDown 1s 0.8s both;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: fadeDown 1s 1.2s both;
+  }
+  .hero-scroll span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: 0.4;
+    margin-bottom: 8px;
+  }
+  .hero-scroll i {
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.3);
+    margin: 0 auto;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.6; }
+  }
+
+  /* ===== SECTION COMMON ===== */
+  .sec { padding: 100px 24px; max-width: 820px; margin: 0 auto; }
+
+  .sec-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .sec-h {
+    font-family: var(--hw);
+    font-size: clamp(28px, 5vw, 40px);
+    color: var(--moss);
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+  .sec-p {
+    font-size: 15px;
+    color: var(--slate);
+    line-height: 2;
+    max-width: 600px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 48px 0;
+    opacity: 0.5;
+  }
+
+  /* ===== STORY ===== */
+  .story-bg {
+    background: var(--linen);
+    padding: 100px 24px;
+  }
+  .story-inner { max-width: 820px; margin: 0 auto; }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .story-card {
+    padding: 32px;
+    border-radius: 16px;
+    background: var(--cream);
+    border: 1px solid var(--stone);
+    position: relative;
+    overflow: hidden;
+  }
+  .story-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -8px;
+    right: 16px;
+    font-family: var(--hw);
+    font-size: 72px;
+    color: var(--moss);
+    opacity: 0.05;
+    line-height: 1;
+  }
+  .story-card h4 {
+    font-family: var(--sf);
+    font-size: 16px;
+    color: var(--moss-d);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .story-card p {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.9;
+  }
+
+  /* ===== QUOTE ===== */
+  .quote-sec {
+    background: var(--moss-d);
+    color: #fff;
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-sec::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(196,151,47,0.06) 0%, transparent 70%);
+  }
+  .quote-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .quote-mark {
+    font-family: var(--hw);
+    font-size: 80px;
+    color: var(--gold-l);
+    opacity: 0.3;
+    line-height: 0.6;
+    margin-bottom: 16px;
+  }
+  .quote-text {
+    font-family: var(--sf);
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 2.4;
+    letter-spacing: 1px;
+    opacity: 0.95;
+  }
+  .quote-attr {
+    margin-top: 24px;
+    font-size: 13px;
+    opacity: 0.5;
+    letter-spacing: 2px;
+  }
+
+  /* ===== PRODUCTS ===== */
+  .prod-sec { padding: 100px 24px; }
+  .prod-inner { max-width: 960px; margin: 0 auto; }
+  .prod-header { text-align: center; margin-bottom: 60px; }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .prod {
+    background: var(--cloud);
+    border: 1px solid var(--stone);
+    border-radius: 20px;
+    padding: 36px 28px 28px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .prod:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  }
+  .prod::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .prod.p1::before { background: linear-gradient(90deg, var(--gold), var(--gold-l)); }
+  .prod.p2::before { background: linear-gradient(90deg, var(--moss), var(--jade)); }
+  .prod.p3::before { background: linear-gradient(90deg, #7a8d6e, #a3b096); }
+  .prod.p4::before { background: linear-gradient(90deg, var(--mist), var(--stone)); }
+
+  .prod-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .prod-name {
+    font-family: var(--hw);
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+  .prod-sub {
+    font-size: 13px;
+    color: var(--slate);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .prod-prices { margin-bottom: 16px; }
+  .prod-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.06);
+    font-size: 14px;
+  }
+  .prod-price-row:last-child { border-bottom: none; }
+  .prod-price-val {
+    font-family: var(--sf);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .prod-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .prod-tag {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .prod-desc {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.85;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  /* Product featured */
+  .prod.feat {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding: 40px 36px;
+    background: linear-gradient(135deg, #f4f8f0, #e8f0e0);
+    border-color: var(--jade);
+    border-width: 2px;
+  }
+  .prod.feat .prod-left { }
+  .prod.feat .prod-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* ===== SCENE ===== */
+  .scene-sec {
+    background: var(--linen);
+    padding: 100px 24px;
+  }
+  .scene-inner { max-width: 820px; margin: 0 auto; }
+  .scene-list { margin-top: 40px; }
+  .scene-item {
+    display: flex;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--stone);
+    align-items: center;
+  }
+  .scene-item:last-child { border-bottom: none; }
+  .scene-icon { font-size: 28px; flex-shrink: 0; width: 48px; text-align: center; }
+  .scene-body { flex: 1; }
+  .scene-need { font-size: 15px; font-weight: 600; color: var(--bark); margin-bottom: 4px; }
+  .scene-rec { font-size: 13px; color: var(--slate); }
+  .scene-rec strong { color: var(--moss); }
+  .scene-price {
+    font-family: var(--sf);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--moss);
+    flex-shrink: 0;
+    text-align: right;
+    min-width: 80px;
+  }
+
+  /* ===== SAMPLER ===== */
+  .sampler {
+    max-width: 700px;
+    margin: 60px auto 0;
+    background: var(--cloud);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .sampler::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(196,151,47,0.06) 0%, transparent 60%);
+  }
+  .sampler-inner { position: relative; z-index: 1; }
+  .sampler-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .sampler-name {
+    font-family: var(--hw);
+    font-size: 24px;
+    color: var(--bark);
+    margin-bottom: 6px;
+  }
+  .sampler-price {
+    font-family: var(--sf);
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--moss);
+    margin-bottom: 6px;
+  }
+  .sampler-price small { font-size: 14px; font-weight: 400; color: var(--slate); }
+  .sampler-desc {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.9;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ===== PROMISE ===== */
+  .promise-sec { padding: 80px 24px; }
+  .promise-inner { max-width: 820px; margin: 0 auto; }
+  .promise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .promise-item { text-align: center; padding: 24px 16px; }
+  .promise-icon { font-size: 28px; margin-bottom: 12px; }
+  .promise-h {
+    font-family: var(--sf);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--moss);
+    margin-bottom: 8px;
+  }
+  .promise-p { font-size: 13px; color: var(--slate); line-height: 1.7; }
+
+  /* ===== CTA / FOOTER ===== */
+  .cta-sec {
+    background: linear-gradient(160deg, #1a2912, #2c4a1e);
+    color: #fff;
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-sec::before {
+    content: '溪阳';
+    position: absolute;
+    bottom: -40px; right: -20px;
+    font-family: var(--hw);
+    font-size: 200px;
+    opacity: 0.03;
+    letter-spacing: 20px;
+  }
+  .cta-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+  .cta-h {
+    font-family: var(--hw);
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  .cta-p {
+    font-size: 15px;
+    opacity: 0.8;
+    line-height: 2.2;
+    margin-bottom: 36px;
+  }
+  .cta-wechat {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta-wechat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(196,151,47,0.3);
+  }
+  .cta-note {
+    margin-top: 20px;
+    font-size: 12px;
+    opacity: 0.4;
+    letter-spacing: 1px;
+  }
+
+  .footer {
+    padding: 24px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--mist);
+    letter-spacing: 2px;
+    background: var(--cream);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    .story-grid { grid-template-columns: 1fr; gap: 16px; }
+    .prod-grid { grid-template-columns: 1fr; }
+    .prod.feat { grid-template-columns: 1fr; }
+    .promise-grid { grid-template-columns: 1fr; gap: 8px; }
+    .scene-item { flex-wrap: wrap; }
+    .scene-price { width: 100%; text-align: left; margin-top: 4px; }
+    .sec { padding: 60px 20px; }
+    .hero { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== HERO ======================== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-stamp">杭州 · 富阳 · 横溪洋</div>
+    <h1 class="hero-brand">溪阳龙井</h1>
+    <div class="hero-sub-brand">钱塘龙井 · 龙井43号 · 菜籽饼有机培育</div>
+    <p class="hero-poem">
+      四面山色入杯中<br>
+      一缕花香出溪阳
+    </p>
+  </div>
+  <div class="hero-scroll">
+    <span>向下探索</span>
+    <i></i>
+  </div>
+</section>
+
+<!-- ======================== INTRO ======================== -->
+<section class="sec">
+  <div class="rv">
+    <div class="sec-label">关于溪阳</div>
+    <h2 class="sec-h">横溪洋的山水<br>自己会种好茶</h2>
+    <p class="sec-p">
+      我家在杭州富阳大庄村的横溪洋，四面是山，溪水绕田。茶树是龙井43号——和西湖龙井同一个品种；施肥用菜籽饼——和正宗西湖龙井同一个标准。
+    </p>
+    <div class="divider"></div>
+    <p class="sec-p">
+      村里不是家家都这样，有人图省事用化肥，但我家不想将就。我们这片山的茶有种特别的"豆花香"——不是普通龙井那种炒豆香，而是多了一层清幽的花香。懂茶的朋友喝了说：好茶。
+    </p>
+  </div>
+</section>
+
+<!-- ======================== STORY ======================== -->
+<section class="story-bg">
+  <div class="story-inner">
+    <div class="rv">
+      <div class="sec-label">凭什么好喝</div>
+      <h2 class="sec-h">不是玄学，是这四件事</h2>
+    </div>
+    <div class="story-grid">
+      <div class="story-card rv" data-num="壹">
+        <h4>🏔️ 与西湖一山之隔</h4>
+        <p>横溪洋与西湖核心产区仅一山之隔，底层地质、水系和气候高度同源。这里保留了更原始的深山生态，没有过度开发——茶树安安静静地长。</p>
+      </div>
+      <div class="story-card rv" data-num="贰">
+        <h4>🌱 坚持菜籽饼，拒绝化肥</h4>
+        <p>菜籽饼缓慢释放养分，促进茶氨酸合成——这是"鲜爽"口感的来源。化肥种的茶苦涩味重、缺乏回甘，我们不用。成本更高，但味道不会骗人。</p>
+      </div>
+      <div class="story-card rv" data-num="叁">
+        <h4>☕ 独特的"豆花香"</h4>
+        <p>普通龙井是"炒豆香"，我家的茶在此基础上多了一层花香（芳樟醇、香叶醇等）。这种复合香需要特定光照+优异土壤+精准工艺共同成就——横溪洋这片风土给的礼物。</p>
+      </div>
+      <div class="story-card rv" data-num="肆">
+        <h4>🏆 泰斗选址的认可</h4>
+        <p>卢正浩后人在我们村管理200多亩茶山，售价6000元/斤。他选择这里，是因为这片土壤对龙井43号的适宜性经得起考验。这不是我们自夸——是行业用脚投票。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== QUOTE ======================== -->
+<section class="quote-sec">
+  <div class="quote-inner rv">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">
+      忙了一天，正在品你给的茶。<br>
+      比较鲜，有香味，不完全是豆香，<br>
+      口感清爽，苦味少，有回甘。<br>
+      好茶。
+    </p>
+    <div class="quote-attr">—— 专业品鉴评语</div>
+  </div>
+</section>
+
+<!-- ======================== PRODUCTS ======================== -->
+<section class="prod-sec">
+  <div class="prod-inner">
+    <div class="prod-header rv">
+      <div class="sec-label">2026 春茶</div>
+      <h2 class="sec-h">四档溪阳，各有各的好</h2>
+      <p class="sec-p" style="margin:0 auto">不用纠结——送人还是自饮，预算多少，两个问题选完就好。<br>每一档都是菜籽饼培育的龙井43号，每一口都对得起价格。</p>
+    </div>
+
+    <!-- 春鲜 FEATURED -->
+    <div class="prod-grid">
+
+      <div class="prod feat rv">
+        <div class="prod-left">
+          <div class="prod-badge" style="background:#2c4a1e;color:#fff">主力推荐 ★</div>
+          <div class="prod-name" style="color:var(--moss)">溪阳 · 春鲜</div>
+          <div class="prod-sub">明前黄金期 · 送礼自饮都合适</div>
+          <div class="prod-tags">
+            <span class="prod-tag" style="background:#2c4a1e14;color:var(--moss)">明前主力</span>
+            <span class="prod-tag" style="background:#2c4a1e14;color:var(--moss)">醇鲜回甘</span>
+            <span class="prod-tag" style="background:#2c4a1e14;color:var(--moss)">性价比之选</span>
+          </div>
+          <div class="prod-desc">清明前7-15天采摘，品质与头采接近但产量更稳定。鲜度高、回甘好、香气持久。送人体面，自饮过瘾——大多数人最后都会选这一款。</div>
+        </div>
+        <div class="prod-right">
+          <div class="prod-prices">
+            <div class="prod-price-row"><span>整斤礼盒 (500g)</span><span class="prod-price-val" style="color:var(--moss)">¥1,388</span></div>
+            <div class="prod-price-row"><span>半斤礼盒 (250g)</span><span class="prod-price-val" style="color:var(--moss)">¥728</span></div>
+            <div class="prod-price-row"><span>品鉴装 (100g)</span><span class="prod-price-val" style="color:var(--moss)">¥298</span></div>
+          </div>
+          <div style="font-size:12px;color:var(--slate);line-height:1.6;padding:12px 16px;background:rgba(44,74,30,0.06);border-radius:10px">全包价 · 含精美礼盒 · 包邮到家<br>老客户整斤享感恩价 ¥1,288</div>
+        </div>
+      </div>
+
+      <!-- 头采 -->
+      <div class="prod p1 rv">
+        <div class="prod-badge" style="background:var(--gold-p);color:var(--gold)">限量</div>
+        <div class="prod-name" style="color:#8b4513">溪阳 · 头采</div>
+        <div class="prod-sub">开春第一采 · 一年就这一批</div>
+        <div class="prod-prices">
+          <div class="prod-price-row"><span>整斤礼盒</span><span class="prod-price-val" style="color:#8b4513">¥1,988</span></div>
+          <div class="prod-price-row"><span>半斤礼盒</span><span class="prod-price-val" style="color:#8b4513">¥1,028</span></div>
+          <div class="prod-price-row"><span>品鉴装 100g</span><span class="prod-price-val" style="color:#8b4513">¥418</span></div>
+        </div>
+        <div class="prod-tags">
+          <span class="prod-tag" style="background:#8b451312;color:#8b4513">明前极早头采</span>
+          <span class="prod-tag" style="background:#8b451312;color:#8b4513">豆花香巅峰</span>
+          <span class="prod-tag" style="background:#8b451312;color:#8b4513">编号限量</span>
+        </div>
+        <div class="prod-desc">清明前最早那几天采摘，嫩芽形如莲心。鲜爽感和豆花香是全年最强的一批。每份独立编号，售完即止。</div>
+      </div>
+
+      <!-- 日饮 -->
+      <div class="prod p3 rv">
+        <div class="prod-name" style="color:#5a6b4a">春韵 · 日饮</div>
+        <div class="prod-sub">好茶不贵 · 送人自饮两相宜</div>
+        <div class="prod-prices">
+          <div class="prod-price-row"><span>整斤礼盒</span><span class="prod-price-val" style="color:#5a6b4a">¥888</span></div>
+          <div class="prod-price-row"><span>半斤礼盒</span><span class="prod-price-val" style="color:#5a6b4a">¥458</span></div>
+        </div>
+        <div class="prod-tags">
+          <span class="prod-tag" style="background:#5a6b4a14;color:#5a6b4a">雨前优选</span>
+          <span class="prod-tag" style="background:#5a6b4a14;color:#5a6b4a">鲜醇耐泡</span>
+          <span class="prod-tag" style="background:#5a6b4a14;color:#5a6b4a">礼盒装</span>
+        </div>
+        <div class="prod-desc">清明后至谷雨前较早采摘，叶片舒展但仍嫩绿，兼具鲜度与茶味。天天喝不心疼，礼盒送人也体面。</div>
+      </div>
+
+      <!-- 口粮 -->
+      <div class="prod p4 rv" style="grid-column:1/-1">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center">
+          <div>
+            <div class="prod-badge" style="background:#7a756a18;color:var(--slate)">口碑种子</div>
+            <div class="prod-name" style="color:#6b6558">春韵 · 口粮</div>
+            <div class="prod-sub">牛皮纸袋装 · 茶味最浓的一档</div>
+            <div class="prod-tags">
+              <span class="prod-tag" style="background:#6b655814;color:#6b6558">谷雨前后</span>
+              <span class="prod-tag" style="background:#6b655814;color:#6b6558">浓醇·最耐泡</span>
+              <span class="prod-tag" style="background:#6b655814;color:#6b6558">极致实惠</span>
+            </div>
+            <div class="prod-desc">谷雨前后采摘，叶片成熟肥厚，茶多酚含量高，滋味浓醇厚实，是四档中最耐泡的。牛皮纸简约包装——不花钱在盒子上，把实惠留给茶本身。</div>
+          </div>
+          <div>
+            <div class="prod-prices">
+              <div class="prod-price-row"><span>牛皮纸整斤 (500g)</span><span class="prod-price-val" style="color:#6b6558">¥488</span></div>
+              <div class="prod-price-row"><span>牛皮纸半斤 (250g)</span><span class="prod-price-val" style="color:#6b6558">¥258</span></div>
+              <div class="prod-price-row"><span>牛皮纸小份 (100g)</span><span class="prod-price-val" style="color:#6b6558">¥98</span></div>
+            </div>
+            <div style="margin-top:16px;font-size:13px;color:var(--slate);line-height:1.8;padding:14px 16px;background:var(--linen);border-radius:10px">
+              <strong style="color:var(--bark)">不到一百块</strong>喝到菜籽饼培育的正宗龙井43号。觉得好喝？那再试试春鲜和头采——更鲜更嫩，同一片山水。
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SCENES ======================== -->
+<section class="scene-sec">
+  <div class="scene-inner">
+    <div class="rv">
+      <div class="sec-label">怎么选</div>
+      <h2 class="sec-h">看需求，两秒钟选完</h2>
+    </div>
+    <div class="scene-list">
+      <div class="scene-item rv">
+        <div class="scene-icon">🎁</div>
+        <div class="scene-body">
+          <div class="scene-need">送领导 / 重要客户</div>
+          <div class="scene-rec"><strong>溪阳·头采</strong> 半斤礼盒 × 2 · 限量编号，拿得出手</div>
+        </div>
+        <div class="scene-price">¥2,056</div>
+      </div>
+      <div class="scene-item rv">
+        <div class="scene-icon">🎁</div>
+        <div class="scene-body">
+          <div class="scene-need">送亲友 / 同事</div>
+          <div class="scene-rec"><strong>溪阳·春鲜</strong> 半斤礼盒 · 明前好茶，包装体面，价格不夸张</div>
+        </div>
+        <div class="scene-price">¥728</div>
+      </div>
+      <div class="scene-item rv">
+        <div class="scene-icon">☕</div>
+        <div class="scene-body">
+          <div class="scene-need">自己先尝尝看</div>
+          <div class="scene-rec"><strong>溪阳·春鲜</strong> 品鉴装 100g · 先尝后买，觉得好再回来</div>
+        </div>
+        <div class="scene-price">¥298</div>
+      </div>
+      <div class="scene-item rv">
+        <div class="scene-icon">☕</div>
+        <div class="scene-body">
+          <div class="scene-need">家里 / 办公室天天喝</div>
+          <div class="scene-rec"><strong>春韵·日饮</strong> 整斤礼盒 · 天天喝不心疼，送人也体面</div>
+        </div>
+        <div class="scene-price">¥888</div>
+      </div>
+      <div class="scene-item rv">
+        <div class="scene-icon">☕</div>
+        <div class="scene-body">
+          <div class="scene-need">纯口粮 / 入门体验</div>
+          <div class="scene-rec"><strong>春韵·口粮</strong> 牛皮纸100g · 不到一百块喝正宗龙井43号</div>
+        </div>
+        <div class="scene-price">¥98</div>
+      </div>
+      <div class="scene-item rv">
+        <div class="scene-icon">🏢</div>
+        <div class="scene-body">
+          <div class="scene-need">公司团购（10份起）</div>
+          <div class="scene-rec"><strong>春韵·日饮</strong> 半斤礼盒 · 量大优惠，可定制贺卡</div>
+        </div>
+        <div class="scene-price">¥420/份</div>
+      </div>
+    </div>
+
+    <!-- SAMPLER -->
+    <div class="sampler rv">
+      <div class="sampler-inner">
+        <div class="sampler-label">新客首选 · 四款品鉴套装</div>
+        <div class="sampler-name">一次品遍四档，找到最适合你的</div>
+        <div class="sampler-price">¥858 <small>/ 套装</small></div>
+        <div class="sampler-desc">头采 50g + 春鲜 100g + 日饮 100g + 口粮 100g<br>送人也特别——"让对方自己发现最喜欢哪一款"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PROMISE ======================== -->
+<section class="promise-sec">
+  <div class="promise-inner">
+    <div class="rv" style="text-align:center">
+      <div class="sec-label">我们的承诺</div>
+      <h2 class="sec-h">好茶不需要华丽的标签</h2>
+    </div>
+    <div class="promise-grid">
+      <div class="promise-item rv">
+        <div class="promise-icon">🌿</div>
+        <div class="promise-h">纯菜籽饼培育</div>
+        <div class="promise-p">每一片茶叶都在菜籽饼有机滋养下生长，绝不使用化学肥料。这是"少苦涩、强回甘"的根本保障。</div>
+      </div>
+      <div class="promise-item rv">
+        <div class="promise-icon">📦</div>
+        <div class="promise-h">全包价·无隐藏费用</div>
+        <div class="promise-p">标价即到手价，包含礼盒（或牛皮纸）包装+顺丰包邮。不用算来算去——选好付款，坐等收货。</div>
+      </div>
+      <div class="promise-item rv">
+        <div class="promise-icon">🤝</div>
+        <div class="promise-h">全季不降价</div>
+        <div class="promise-p">不"随行就市"逐日掉价。越早预定拿到越鲜的茶——先买的朋友永远不会觉得亏。</div>
+      </div>
+      <div class="promise-item rv">
+        <div class="promise-icon">📋</div>
+        <div class="promise-h">附产区护照卡</div>
+        <div class="promise-p">每份茶附"溪阳"产区护照——标注产区、品种、培育方式、品鉴指南。送礼时也是一份谈资。</div>
+      </div>
+      <div class="promise-item rv">
+        <div class="promise-icon">✉️</div>
+        <div class="promise-h">手写感谢</div>
+        <div class="promise-p">每一份茶都附一句手写的"谢谢信任"。不是印刷的——是真的一笔一划写的。</div>
+      </div>
+      <div class="promise-item rv">
+        <div class="promise-icon">🔄</div>
+        <div class="promise-h">老客专属优惠</div>
+        <div class="promise-p">回头客整斤春鲜直降100元，随单赠头采品鉴装。信任我们的人，我们记在心里。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== CTA ======================== -->
+<section class="cta-sec">
+  <div class="cta-inner rv">
+    <h2 class="cta-h">喝一口就知道值不值</h2>
+    <p class="cta-p">
+      2026年春茶季已开启预定<br>
+      越早预定，拿到越鲜的那一批<br>
+      欢迎添加微信，了解更多或直接下单
+    </p>
+    <a class="cta-wechat" href="#" onclick="copyWechat(event)">微信号：xiyang_tea（点击复制）</a>
+    <div class="cta-note" id="copyTip">复制微信号后，打开微信添加好友即可咨询下单</div>
+    <div class="cta-note" style="margin-top:8px">溪阳龙井 · 富阳横溪洋 · 2026春茶季</div>
+  </div>
+</section>
+
+<footer class="footer">
+  溪阳龙井 &nbsp;·&nbsp; 杭州市富阳区银湖街道大庄村 &nbsp;·&nbsp; 龙井43号 &nbsp;·&nbsp; 菜籽饼有机培育
+</footer>
+
+<!-- ======================== SCROLL REVEAL + WECHAT COPY ======================== -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('vis');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+
+// ===== 微信号复制功能 =====
+// ★★★ 把下面这行的 xiyang_tea 改成你自己的微信号 ★★★
+const WECHAT_ID = 'xiyang_tea';
+
+function copyWechat(e) {
+  e.preventDefault();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(WECHAT_ID).then(() => showCopyTip());
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = WECHAT_ID;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopyTip();
+  }
+}
+function showCopyTip() {
+  const tip = document.getElementById('copyTip');
+  tip.textContent = '✅ 已复制微信号，打开微信搜索添加即可';
+  tip.style.opacity = '1';
+  tip.style.color = '#dbb668';
+  setTimeout(() => {
+    tip.textContent = '复制微信号后，打开微信添加好友即可咨询下单';
+    tip.style.opacity = '';
+    tip.style.color = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
